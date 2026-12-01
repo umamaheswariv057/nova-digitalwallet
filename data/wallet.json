@@ -1,0 +1,50 @@
+{
+  "profile": {
+    "name": "Alex Morgan",
+    "email": "alex@example.com",
+    "walletId": "NOVA-2048"
+  },
+  "balance": 8168.5,
+  "transactions": [
+    {
+      "id": "TXN-1796130978414",
+      "title": "Ma",
+      "category": "Voice payment",
+      "amount": -252,
+      "date": "2026-12-01T13:16:18.414Z",
+      "status": "Success"
+    },
+    {
+      "id": "TXN-1004",
+      "title": "Coffee House",
+      "category": "Food & Drink",
+      "amount": -180,
+      "date": "2026-11-30T11:00:00.000Z",
+      "status": "Success"
+    },
+    {
+      "id": "TXN-1003",
+      "title": "Wallet top up",
+      "category": "Add money",
+      "amount": 2000,
+      "date": "2026-11-29T08:30:00.000Z",
+      "status": "Success"
+    },
+    {
+      "id": "TXN-1002",
+      "title": "Priya Sharma",
+      "category": "Transfer",
+      "amount": -750,
+      "date": "2026-11-28T13:10:00.000Z",
+      "status": "Success"
+    },
+    {
+      "id": "TXN-1001",
+      "title": "Cashback reward",
+      "category": "Reward",
+      "amount": 50,
+      "date": "2026-11-27T10:15:00.000Z",
+      "status": "Success"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova Wallet | Digital payments</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">n</span><span>nova<span class="brand-light">wallet</span></span></a>
+      <div class="nav-label">MENU</div>
+      <nav>
+        <a class="nav-item active" href="#overview"><span class="nav-icon">▦</span> Overview</a>
+        <a class="nav-item" href="#transactions"><span class="nav-icon">↗</span> Transactions</a>
+        <a class="nav-item" href="#payments"><span class="nav-icon">⇄</span> Payments</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><strong>Need a hand?</strong><p>We're here to help you with your wallet.</p><button id="helpBtn">Get support <span>→</span></button></div>
+        <a class="nav-item muted" href="#settings"><span class="nav-icon">⚙</span> Settings</a>
+        <div class="profile-mini"><div class="avatar">AM</div><div><strong id="sideName">Alex Morgan</strong><small>Personal account</small></div><span class="dots">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><div class="eyebrow">MONDAY, DECEMBER 1, 2026</div><h1>Good afternoon, <span id="greetingName">Alex</span> <span class="wave">✦</span></h1><p class="subheading">Here's what's happening with your wallet today.</p></div>
+        <div class="top-actions"><button class="icon-button" aria-label="Notifications">♧<i></i></button><div class="avatar">AM</div></div>
+      </header>
+
+      <section class="overview-grid" id="overview">
+        <div class="balance-card">
+          <div class="balance-top"><span>Total wallet balance</span><span class="secure-pill"><i></i> Demo wallet</span></div>
+          <div class="balance-amount" id="balance">₹8,420.50</div>
+          <div class="balance-foot"><span>Wallet ID · NOVA-2048</span><button id="copyId">Copy ID ⧉</button></div>
+          <div class="card-orb orb-one"></div><div class="card-orb orb-two"></div>
+        </div>
+        <div class="quick-card">
+          <div class="section-title"><div><h2>Quick actions</h2><p>Move your money in a few taps.</p></div><span class="more">•••</span></div>
+          <div class="action-list">
+            <button class="action" id="addMoney"><span class="action-icon mint">＋</span><span><b>Add money</b><small>Top up your wallet</small></span><em>→</em></button>
+            <button class="action" id="sendMoney"><span class="action-icon lavender">↗</span><span><b>Send money</b><small>Pay someone instantly</small></span><em>→</em></button>
+            <button class="action" id="voiceAction"><span class="action-icon peach">♬</span><span><b>Voice payment</b><small>Just say who and how much</small></span><em>→</em></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="lower-grid">
+        <div class="transactions-panel" id="transactions">
+          <div class="section-title"><div><h2>Recent transactions</h2><p>Your latest wallet activity.</p></div><button class="text-button" id="viewAll">View all <span>→</span></button></div>
+          <div class="transaction-head"><span>NAME / CATEGORY</span><span>DATE</span><span>AMOUNT</span></div>
+          <div id="transactionList"></div>
+        </div>
+        <div class="right-column">
+          <div class="voice-card" id="payments">
+            <div class="voice-top"><span class="voice-tag">✦ SMART PAYMENTS</span><span class="voice-wave">〰</span></div>
+            <h2>Pay with<br><span>your voice.</span></h2>
+            <p>Hands-free payments made simple. Say it, review it, confirm it.</p>
+            <button class="voice-cta" id="startVoice"> <span>♬</span> Try voice payment <b>→</b></button>
+            <div class="voice-note">Available in supported browsers · Microphone permission required</div>
+          </div>
+          <div class="spend-card"><div class="section-title"><div><h2>Wallet snapshot</h2><p>A quick look at your activity.</p></div><span class="snapshot-icon">◷</span></div><div class="snapshot-row"><span>Money received</span><b class="positive" id="received">₹2,050.00</b></div><div class="snapshot-row"><span>Money sent</span><b id="sent">₹930.00</b></div><div class="snapshot-bar"><span></span></div><div class="snapshot-foot"><span>Based on displayed transactions</span><span>↗</span></div></div>
+        </div>
+      </section>
+      <footer>© 2026 Nova Wallet · Student project demo <span>Privacy&nbsp;&nbsp; Help&nbsp;&nbsp; Terms</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="close-modal" id="closeModal" aria-label="Close">×</button>
+      <div class="modal-symbol" id="modalSymbol">↗</div>
+      <div class="modal-kicker">NOVA WALLET</div><h2 id="modalTitle">Send money</h2><p class="modal-desc" id="modalDesc">Transfer money securely to another person.</p>
+      <form id="paymentForm">
+        <label for="recipient">Recipient name</label><input id="recipient" placeholder="e.g. Priya Sharma" autocomplete="off" />
+        <label for="amount">Amount (₹)</label><input id="amount" type="number" min="1" step="0.01" placeholder="0.00" />
+        <div class="voice-inline" id="voiceInline"><span>♬</span><span id="voiceStatus">Tap the microphone and speak your payment.</span><button type="button" id="micButton">Start listening</button></div>
+        <div class="voice-transcript" id="transcript"></div>
+        <label for="pin">Demo payment PIN</label><input id="pin" type="password" maxlength="4" inputmode="numeric" placeholder="Enter 4-digit PIN" />
+        <small class="pin-hint">For this demo only, use <b>1234</b>.</small>
+        <div class="form-error" id="formError"></div>
+        <button class="primary-button" type="submit" id="submitPayment">Review & pay <span>→</span></button>
+      </form>
+      <div class="success-state" id="successState"><div class="success-check">✓</div><h3>Payment successful!</h3><p id="successText">Your demo payment has been completed.</p><button class="primary-button" id="doneButton">Done</button></div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
